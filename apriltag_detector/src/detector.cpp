@@ -310,10 +310,10 @@ namespace vision_tools
     // Publication
     //----------------------------------------
     image_pub_->publish(*image_msg);
+    cameraInfoCallback(camera_info);
     imageCallback(image_msg);
     
     //camera_info_pub_->publish(camera_info);
-    cameraInfoCallback(camera_info);
     //cap_.release();
   }
 
