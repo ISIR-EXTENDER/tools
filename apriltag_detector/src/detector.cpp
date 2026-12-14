@@ -33,6 +33,13 @@ namespace vision_tools
     this->declare_parameter("topic_kinova_vision_image_raw", "/camera/color/image_raw");
     this->get_parameter("topic_kinova_vision_image_raw", topic_kinova_vision_image_raw_);
 
+    this->declare_parameter<double>("fx", 0.0);
+    this->get_parameter("fx", image_direct_fx_);
+    RCLCPP_INFO(this->get_logger(), "fx = %f", image_direct_fx_);
+    this->declare_parameter<double>("fy", 0.0);
+    this->get_parameter("fy", image_direct_fy_);
+    RCLCPP_INFO(this->get_logger(), "fy = %f", image_direct_fy_);
+
     // Publisher **************************************************************
     tag_publisher_ =
         this->create_publisher<extender_msgs::msg::SharedControlGoalArray>("/tag_detections", 10);
@@ -283,14 +290,12 @@ namespace vision_tools
     // Pas de calibration
     camera_info.d = {0.0, 0.0, 0.0, 0.0, 0.0};
 
-    double fx = 600.0;
-    double fy = 600.0;
     double cx = frame.cols / 2.0;
     double cy = frame.rows / 2.0;
 
     camera_info.k = {
-        fx, 0.0, cx,
-        0.0, fy, cy,
+        image_direct_fx_, 0.0, cx,
+        0.0, image_direct_fy_, cy,
         0.0, 0.0, 1.0
     };
 
@@ -301,8 +306,8 @@ namespace vision_tools
     };
 
     camera_info.p = {
-        fx, 0.0, cx, 0.0,
-        0.0, fy, cy, 0.0,
+        image_direct_fx_, 0.0, cx, 0.0,
+        0.0, image_direct_fy_, cy, 0.0,
         0.0, 0.0, 1.0, 0.0
     };
     

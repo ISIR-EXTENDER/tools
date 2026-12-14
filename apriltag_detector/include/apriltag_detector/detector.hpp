@@ -53,6 +53,7 @@ namespace vision_tools
 
     bool has_camera_info_ = false;
     double fx_, fy_, cx_, cy_;
+    double image_direct_fx_, image_direct_fy_;
 
     rclcpp::Publisher<extender_msgs::msg::SharedControlGoalArray>::SharedPtr tag_publisher_;
     rclcpp::Subscription<sensor_msgs::msg::Image>::SharedPtr image_sub_;

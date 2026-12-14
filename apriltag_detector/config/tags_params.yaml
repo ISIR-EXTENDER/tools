@@ -6,6 +6,8 @@ apriltag_detector:
     topic_kinova_vision_image_raw : "/camera/color/image_raw"
     topic_usb_cam_camera_info : "/camera_info"
     topic_usb_cam_image_raw : "/image_raw"
+    fx : 600.0
+    fy : 600.0
     max_hamming_distance: 1
     tag_sizes:
       "0": 0.075
